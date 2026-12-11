@@ -10,8 +10,8 @@
 	<PropertyGroup Label="Shared NuGet Metadata">
 		<Authors>Polyadic</Authors>
 		<PackageLicenseExpression>MIT OR Apache-2.0</PackageLicenseExpression>
-		<PackageProjectUrl>https://github.com/polyadic/funcky</PackageProjectUrl>
-		<RepositoryUrl>https://github.com/polyadic/funcky</RepositoryUrl>
+		<PackageProjectUrl>https://github.com/polyadic/funcky-money</PackageProjectUrl>
+		<RepositoryUrl>https://github.com/polyadic/funcky-money</RepositoryUrl>
 		<IncludeSymbols>true</IncludeSymbols>
 		<SymbolPackageFormat>snupkg</SymbolPackageFormat>
 	</PropertyGroup>
