@@ -5,6 +5,18 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 2.0.0
+
+### Breaking Changes
+- Funcky.Money now depends on `Funcky` 4.x (`[4.0.0, 5.0.0)`). Funcky 4 contains breaking changes,
+  so consumers have to upgrade to Funcky 4 together with this release.
+
+### Internal
+- Tests use `Funcky.Xunit` 3.0.0 (`FunctionalAssert` was replaced by `Assert` extensions).
+- Updated `Microsoft.SourceLink.GitHub` to 11.0.101 to resolve a vulnerable transitive
+  `Microsoft.Build.Tasks.Git` dependency (GHSA-23fw-v26w-5fgq).
+- The build now uses the .NET 11 SDK (`global.json` 11.0.101); target frameworks are unchanged.
+
 ## 1.4.0
 
 ### Changed
