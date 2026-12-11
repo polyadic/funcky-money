@@ -16,6 +16,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Updated `Microsoft.SourceLink.GitHub` to 11.0.101 to resolve a vulnerable transitive
   `Microsoft.Build.Tasks.Git` dependency (GHSA-23fw-v26w-5fgq).
 - The build now uses the .NET 11 SDK (`global.json` 11.0.101); target frameworks are unchanged.
+- Packages are published by CI like in Funcky: nightlies from `main` to GitHub Packages,
+  releases from version tags (e.g. `2.0.0`) to nuget.org via Trusted Publishing.
+- Fixed the package's project and repository URLs, which pointed to the Funcky repository.
 
 ## 1.4.0
 
