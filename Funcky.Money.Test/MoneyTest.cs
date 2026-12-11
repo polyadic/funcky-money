@@ -1,7 +1,9 @@
 using System.Collections;
+using System.Globalization;
 using FsCheck;
 using FsCheck.Fluent;
 using FsCheck.Xunit;
+using Funcky.Extensions;
 using Xunit;
 
 namespace Funcky.Test;
@@ -16,6 +18,11 @@ public sealed class MoneyTest
             .WithTargetCurrency(Currency.CHF)
             .WithSmallestDistributionUnit(SwissMoney.SmallestCoin)
             .Build();
+
+    // The de-CH group separator depends on the platform's culture data:
+    // Windows uses '’' (U+2019), newer ICU/CLDR versions (e.g. ICU 78) use '\'' (U+0027).
+    private static string SwissGroupSeparator
+        => CultureInfo.GetCultureInfo("de-CH").NumberFormat.NumberGroupSeparator;
 
     [Property]
     public Property EvaluatingAMoneyInTheSameCurrencyDoesReturnTheSameAmount(Money money)
@@ -176,20 +183,20 @@ public sealed class MoneyTest
         var thousandFrancs = Money.CHF(-1000);
         var thousandDollars = Money.USD(-1000);
 
-        Assert.Equal("CHF-1’000.00", thousandFrancs.ToString());
+        Assert.Equal($"CHF-1{SwissGroupSeparator}000.00", thousandFrancs.ToString());
         Assert.Equal("-$1,000.00", thousandDollars.ToString());
     }
 
     [Fact]
     public void MoneyParsesCorrectlyFromString()
     {
-        var r1 = FunctionalAssert.Some(Money.ParseOrNone("CHF-1’000.00", Currency.CHF));
+        var r1 = Assert.Some(Money.ParseOrNone($"CHF-1{SwissGroupSeparator}000.00", Currency.CHF));
         Assert.Equal(new Money(-1000, Currency.CHF), r1);
 
-        var r2 = FunctionalAssert.Some(Money.ParseOrNone("-$1,000.00", Currency.USD));
+        var r2 = Assert.Some(Money.ParseOrNone("-$1,000.00", Currency.USD));
         Assert.Equal(new Money(-1000, Currency.USD), r2);
 
-        var r3 = FunctionalAssert.Some(Money.ParseOrNone("1000", Currency.CHF));
+        var r3 = Assert.Some(Money.ParseOrNone("1000", Currency.CHF));
         Assert.Equal(new Money(1000, Currency.CHF), r3);
     }
 
@@ -201,9 +208,9 @@ public sealed class MoneyTest
         using var cultureSwitch = new TemporaryCultureSwitch("de-CH");
 
         var currencyWithoutFormatProvider = Money.XAU(9585);
-        Assert.Equal("9’585 XAU", currencyWithoutFormatProvider.ToString());
+        Assert.Equal($"9{SwissGroupSeparator}585 XAU", currencyWithoutFormatProvider.ToString());
 
-        var money = FunctionalAssert.Some(Money.ParseOrNone("9’585.00 XAU", Currency.XAU));
+        var money = Assert.Some(Money.ParseOrNone($"9{SwissGroupSeparator}585.00 XAU", Currency.XAU));
         Assert.Equal(new Money(9585, Currency.XAU), money);
     }
 
